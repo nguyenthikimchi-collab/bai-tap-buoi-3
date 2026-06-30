@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Tuyển dụng SEONGON — AI-FIRST · Search Growth Partner</title>
+<style>
+  :root {
+    --blue: #0f6fff;
+    --blue-dark: #0a56c9;
+    --blue-deep: #073a87;
+    --sky: #4da3ff;
+    --ink: #0d1b3e;
+    --ink-soft: #4a5570;
+    --bg: #f2f7ff;
+    --card: #ffffff;
+    --line: #d8e6ff;
+    --shadow: 0 12px 34px rgba(15, 111, 255, 0.14);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.6;
+  }
+  a { text-decoration: none; color: inherit; }
+  .container { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+
+  /* Header */
+  header {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 70px; }
+  .logo { display: flex; align-items: center; gap: 11px; }
+  .logo .mark {
+    width: 40px; height: 40px; border-radius: 11px;
+    background: linear-gradient(135deg, var(--blue), var(--sky));
+    display: grid; place-items: center; color: #fff; font-weight: 900; font-size: 20px;
+  }
+  .logo .wordmark { font-weight: 900; font-size: 22px; letter-spacing: .5px; color: var(--ink); }
+  .logo .tagline { font-size: 10px; font-weight: 700; color: var(--blue); letter-spacing: 1.5px; margin-top: -3px; }
+  .nav-links { display: flex; gap: 26px; font-weight: 600; font-size: 15px; }
+  .nav-links a:hover { color: var(--blue); }
+  .btn {
+    display: inline-block; cursor: pointer; border: none; font-family: inherit;
+    background: var(--blue); color: #fff; font-weight: 700;
+    padding: 11px 22px; border-radius: 999px; font-size: 15px;
+    transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+  }
+  .btn:hover { background: var(--blue-dark); transform: translateY(-2px); box-shadow: var(--shadow); }
+  .btn.ghost { background: #fff; color: var(--blue); border: 2px solid var(--blue); }
+  .btn.ghost:hover { background: var(--blue); color: #fff; }
+  @media (max-width: 820px) { .nav-links { display: none; } }
+
+  /* Hero */
+  .hero { position: relative; overflow: hidden; padding: 70px 0 60px; }
+  .hero::before {
+    content: ""; position: absolute; inset: 0;
+    background:
+      radial-gradient(900px 420px at 85% -10%, rgba(77,163,255,.40), transparent 60%),
+      radial-gradient(700px 500px at 0% 110%, rgba(15,111,255,.16), transparent 55%);
+    z-index: 0;
+  }
+  .hero .container { position: relative; z-index: 1; display: grid; grid-template-columns: 1.05fr .95fr; gap: 40px; align-items: center; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: #fff; border: 1px solid var(--line); color: var(--blue-dark);
+    padding: 7px 14px; border-radius: 999px; font-weight: 700; font-size: 13px; margin-bottom: 18px;
+  }
+  .pill .dot { width: 8px; height: 8px; background: #2ecc71; border-radius: 50%; box-shadow: 0 0 0 4px rgba(46,204,113,.18); }
+  .hero h1 { font-size: 45px; line-height: 1.12; font-weight: 900; letter-spacing: -.5px; }
+  .hero h1 .hl { color: var(--blue); }
+  .hero .brandline { font-size: 16px; font-weight: 800; color: var(--blue); letter-spacing: 2px; margin-bottom: 10px; text-transform: uppercase; }
+  .hero p.lead { margin-top: 18px; font-size: 18px; color: var(--ink-soft); max-width: 540px; }
+  .hero-cta { display: flex; gap: 14px; margin-top: 28px; flex-wrap: wrap; }
+  .stats { display: flex; gap: 30px; margin-top: 38px; }
+  .stat .num { font-size: 30px; font-weight: 900; color: var(--blue); }
+  .stat .lbl { font-size: 13px; color: var(--ink-soft); font-weight: 600; }
+  .hero-art {
+    position: relative; border-radius: 24px; overflow: hidden; box-shadow: var(--shadow);
+    aspect-ratio: 4/3.1; background: linear-gradient(135deg, var(--sky), var(--blue-deep));
+  }
+  .hero-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hero-badge {
+    position: absolute; bottom: 16px; left: 16px; right: 16px;
+    background: rgba(255,255,255,.95); border-radius: 14px; padding: 14px 16px;
+    display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 14px;
+  }
+  .hero-badge .ico { font-size: 22px; }
+  @media (max-width: 820px) {
+    .hero .container { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 33px; }
+    .hero-art { order: -1; }
+  }
+
+  /* Trust strip */
+  .trust { background: linear-gradient(120deg, var(--blue), var(--sky)); color: #fff; }
+  .trust .container { display: grid; grid-template-columns: 1.4fr 1fr; gap: 30px; align-items: center; padding: 30px 20px; }
+  .trust h3 { font-size: 22px; font-weight: 900; }
+  .trust p { font-size: 15px; opacity: .95; margin-top: 6px; }
+  .trust-img { border-radius: 16px; overflow: hidden; aspect-ratio: 16/9; background: rgba(255,255,255,.2); }
+  .trust-img img { width: 100%; height: 100%; object-fit: cover; }
+  @media (max-width: 820px) { .trust .container { grid-template-columns: 1fr; } }
+
+  /* Section */
+  .section { padding: 64px 0; }
+  .section-head { text-align: center; max-width: 700px; margin: 0 auto 44px; }
+  .section-head .tag { color: var(--blue); font-weight: 800; letter-spacing: 1px; text-transform: uppercase; font-size: 13px; }
+  .section-head h2 { font-size: 34px; font-weight: 900; margin-top: 8px; letter-spacing: -.5px; }
+  .section-head p { color: var(--ink-soft); margin-top: 12px; font-size: 17px; }
+
+  /* Why with images */
+  .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+  .why-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .why-photos .ph { border-radius: 16px; overflow: hidden; aspect-ratio: 1/1; background: linear-gradient(135deg, var(--sky), var(--blue-deep)); box-shadow: var(--shadow); }
+  .why-photos .ph.tall { grid-row: span 2; aspect-ratio: auto; }
+  .why-photos .ph img { width: 100%; height: 100%; object-fit: cover; }
+  .perks { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .perk { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px 18px; transition: transform .15s; }
+  .perk:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+  .perk .ico { font-size: 26px; margin-bottom: 8px; }
+  .perk h3 { font-size: 16px; }
+  .perk p { color: var(--ink-soft); font-size: 14px; margin-top: 4px; }
+  @media (max-width: 820px) { .why-grid { grid-template-columns: 1fr; } }
+
+  /* Jobs */
+  #jobs { background: linear-gradient(180deg, #fff 0%, var(--bg) 100%); }
+  .filters { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 36px; }
+  .chip {
+    cursor: pointer; border: 1px solid var(--line); background: #fff; color: var(--ink-soft);
+    padding: 9px 18px; border-radius: 999px; font-weight: 700; font-size: 14px; transition: all .15s;
+  }
+  .chip.active, .chip:hover { background: var(--blue); color: #fff; border-color: var(--blue); }
+  .jobs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  @media (max-width: 900px) { .jobs-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 600px) { .jobs-grid { grid-template-columns: 1fr; } }
+  .job-card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 20px; overflow: hidden;
+    display: flex; flex-direction: column; transition: transform .18s, box-shadow .18s;
+  }
+  .job-card:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+  .job-img { height: 160px; position: relative; overflow: hidden; background: linear-gradient(135deg, var(--sky), var(--blue-deep)); }
+  .job-img img { width: 100%; height: 100%; object-fit: cover; }
+  .job-img .dept {
+    position: absolute; top: 12px; left: 12px; background: rgba(13,27,62,.82); color: #fff;
+    padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
+  }
+  .job-body { padding: 20px; display: flex; flex-direction: column; flex: 1; }
+  .job-body h3 { font-size: 19px; line-height: 1.25; }
+  .job-meta { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+  .job-meta span { background: #e9f2ff; color: var(--blue-dark); font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 8px; }
+  .job-body p.desc { color: var(--ink-soft); font-size: 14px; flex: 1; }
+  .job-salary { font-weight: 800; color: var(--blue); margin: 14px 0; font-size: 16px; }
+  .job-actions { display: flex; gap: 10px; }
+  .job-actions .btn { flex: 1; text-align: center; padding: 10px; font-size: 14px; }
+  .link-detail { background: transparent; color: var(--ink-soft); border: 1px solid var(--line); }
+  .link-detail:hover { background: #e9f2ff; color: var(--blue); transform: none; box-shadow: none; }
+
+  /* Process */
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .step { text-align: center; padding: 24px 16px; background: #fff; border: 1px solid var(--line); border-radius: 18px; }
+  .step .n { width: 44px; height: 44px; margin: 0 auto 12px; border-radius: 50%; background: var(--blue); color: #fff; font-weight: 900; display: grid; place-items: center; font-size: 18px; }
+  .step h4 { font-size: 16px; }
+  .step p { font-size: 13px; color: var(--ink-soft); margin-top: 4px; }
+  @media (max-width: 820px) { .steps { grid-template-columns: 1fr 1fr; } }
+
+  /* Apply info banner */
+  .apply-info { background: #fff; border: 1px dashed var(--blue); border-radius: 20px; padding: 30px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  .apply-info .ai-item { display: flex; gap: 12px; align-items: flex-start; }
+  .apply-info .ai-item .ic { font-size: 22px; }
+  .apply-info .ai-item h4 { font-size: 15px; }
+  .apply-info .ai-item p { font-size: 14px; color: var(--ink-soft); }
+  .apply-info .ai-item a { color: var(--blue); font-weight: 700; }
+  @media (max-width: 600px) { .apply-info { grid-template-columns: 1fr; } }
+
+  /* CTA banner */
+  .cta-banner {
+    background: linear-gradient(120deg, var(--blue-deep), var(--blue)); color: #fff;
+    border-radius: 26px; padding: 50px 40px; text-align: center; box-shadow: var(--shadow);
+  }
+  .cta-banner h2 { font-size: 32px; font-weight: 900; }
+  .cta-banner p { margin-top: 10px; font-size: 17px; opacity: .95; }
+  .cta-banner .btn { background: #fff; color: var(--blue); margin-top: 22px; font-size: 16px; padding: 14px 30px; }
+  .cta-banner .btn:hover { background: var(--ink); color: #fff; }
+
+  /* Footer */
+  footer { background: var(--ink); color: #c7d2ec; padding: 50px 0 30px; margin-top: 64px; }
+  .foot-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 30px; }
+  footer .logo .wordmark { color: #fff; }
+  footer h4 { color: #fff; margin-bottom: 12px; font-size: 15px; }
+  footer a, footer p { font-size: 14px; color: #aebbd9; display: block; margin-bottom: 8px; }
+  footer a:hover { color: var(--sky); }
+  .foot-bottom { border-top: 1px solid #25325a; margin-top: 30px; padding-top: 20px; text-align: center; font-size: 13px; color: #8492b8; }
+  @media (max-width: 820px) { .foot-grid { grid-template-columns: 1fr; } }
+
+  /* Modal */
+  .modal-overlay {
+    position: fixed; inset: 0; background: rgba(7,20,50,.55); backdrop-filter: blur(3px);
+    display: none; align-items: center; justify-content: center; z-index: 100; padding: 20px;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: #fff; border-radius: 22px; max-width: 580px; width: 100%; max-height: 92vh; overflow-y: auto;
+    box-shadow: 0 30px 80px rgba(0,0,0,.3); animation: pop .25s ease;
+  }
+  @keyframes pop { from { transform: scale(.94); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .modal-head { padding: 24px 26px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; position: sticky; top: 0; background: #fff; border-radius: 22px 22px 0 0; }
+  .modal-head h3 { font-size: 21px; }
+  .modal-head .sub { color: var(--blue); font-weight: 700; font-size: 14px; margin-top: 4px; }
+  .close { background: #eef3fb; border: none; width: 36px; height: 36px; border-radius: 50%; font-size: 20px; cursor: pointer; color: var(--ink-soft); flex-shrink: 0; }
+  .close:hover { background: var(--blue); color: #fff; }
+  .modal-body { padding: 24px 26px; }
+  .jd-block { margin-bottom: 20px; }
+  .jd-block h4 { font-size: 15px; color: var(--blue-dark); margin-bottom: 8px; }
+  .jd-block ul { padding-left: 20px; }
+  .jd-block li { font-size: 14px; color: var(--ink-soft); margin-bottom: 5px; }
+  .jd-note { background: #eef5ff; border-radius: 12px; padding: 14px 16px; font-size: 13.5px; color: var(--ink-soft); }
+  .jd-note b { color: var(--ink); }
+  .email-cta { display: flex; flex-direction: column; gap: 10px; margin: 18px 0 6px; }
+  .email-cta .btn { text-align: center; }
+  .form-row { margin-bottom: 14px; }
+  .form-row label { font-weight: 700; font-size: 14px; display: block; margin-bottom: 6px; }
+  .form-row label .req { color: #e74c3c; }
+  .form-row input, .form-row textarea {
+    width: 100%; padding: 11px 14px; border: 1px solid var(--line); border-radius: 12px; font-family: inherit; font-size: 14px; background: #f7faff;
+  }
+  .form-row input:focus, .form-row textarea:focus { outline: none; border-color: var(--blue); background: #fff; }
+  .file-hint { font-size: 12px; color: var(--ink-soft); margin-top: 4px; }
+  .form-submit { width: 100%; font-size: 16px; padding: 14px; margin-top: 6px; }
+  .success { text-align: center; padding: 30px 10px; display: none; }
+  .success .check { width: 70px; height: 70px; margin: 0 auto 16px; border-radius: 50%; background: #2ecc71; color: #fff; display: grid; place-items: center; font-size: 38px; }
+  .success h3 { font-size: 22px; }
+  .success p { color: var(--ink-soft); margin-top: 8px; }
+  .divider { height: 1px; background: var(--line); margin: 22px 0; }
+  .or-line { text-align: center; color: var(--ink-soft); font-size: 13px; font-weight: 700; margin: 4px 0 16px; position: relative; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="container nav">
+    <a href="#" class="logo">
+      <span class="mark">S</span>
+      <span>
+        <div class="wordmark">SEONGON</div>
+        <div class="tagline">AI-FIRST · SEARCH GROWTH PARTNER</div>
+      </span>
+    </a>
+    <nav class="nav-links">
+      <a href="#why">Vì sao chọn SEONGON</a>
+      <a href="#jobs">Vị trí tuyển dụng</a>
+      <a href="#process">Quy trình</a>
+      <a href="#contact">Liên hệ</a>
+    </nav>
+    <a href="#jobs" class="btn">Ứng tuyển ngay</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div>
+      <span class="pill"><span class="dot"></span> Đang tuyển 6 vị trí · 46 Bích Câu, Đống Đa, Hà Nội</span>
+      <div class="brandline">AI-FIRST · Search Growth Partner</div>
+      <h1>Cùng <span class="hl">SEONGON</span> kiến tạo sự nghiệp Digital Marketing của bạn</h1>
+      <p class="lead">Agency Google Marketing tiên phong ứng dụng AI vào SEO &amp; Performance Ads. Môi trường trẻ, lộ trình rõ ràng, được đào tạo bài bản cùng những chuyên gia hàng đầu.</p>
+      <div class="hero-cta">
+        <a href="#jobs" class="btn">Xem vị trí tuyển dụng</a>
+        <a href="#why" class="btn ghost">Tìm hiểu về chúng tôi</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="num">12+</div><div class="lbl">Năm kinh nghiệm</div></div>
+        <div class="stat"><div class="num">150+</div><div class="lbl">Nhân sự</div></div>
+        <div class="stat"><div class="num">1000+</div><div class="lbl">Dự án triển khai</div></div>
+      </div>
+    </div>
+    <div class="hero-art">
+      <img src="images/team.jpg" alt="Đội ngũ SEONGON" onerror="this.style.display='none'" />
+      <div class="hero-badge"><span class="ico">🏆</span> Top 9 Agency toàn cầu có chiến dịch SEO AI xuất sắc nhất 2026</div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST STRIP -->
+<section class="trust">
+  <div class="container">
+    <div>
+      <h3>🏆 Global Agency Awards 2026 — Finalist</h3>
+      <p>SEONGON là 1 trong 9 Agency toàn cầu có chiến dịch SEO AI xuất sắc nhất, với dự án tiêu biểu hợp tác cùng Vietnam Airlines. Gia nhập SEONGON là làm việc trong môi trường AI-First đẳng cấp quốc tế.</p>
+    </div>
+    <div class="trust-img">
+      <img src="images/award.jpg" alt="SEONGON Top 9 Agency toàn cầu" onerror="this.parentElement.style.display='none'" />
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="section" id="why">
+  <div class="container">
+    <div class="section-head">
+      <span class="tag">Vì sao chọn SEONGON</span>
+      <h2>Nơi bạn được phát triển hết tiềm năng</h2>
+      <p>Chúng tôi tin rằng con người là tài sản quý giá nhất. Tại SEONGON, bạn không chỉ có một công việc — bạn có một sự nghiệp.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-photos">
+        <div class="ph tall"><img src="images/office-1.jpg" alt="Môi trường làm việc SEONGON" onerror="this.parentElement.style.display='none'" /></div>
+        <div class="ph"><img src="images/office-2.jpg" alt="Không gian SEONGON" onerror="this.parentElement.style.display='none'" /></div>
+        <div class="ph"><img src="images/team.jpg" alt="Đội ngũ SEONGON" onerror="this.parentElement.style.display='none'" /></div>
+      </div>
+      <div class="perks">
+        <div class="perk"><div class="ico">🤖</div><h3>Môi trường AI-First</h3><p>Tiên phong ứng dụng AI vào công việc, làm chủ công nghệ mới nhất.</p></div>
+        <div class="perk"><div class="ico">🎓</div><h3>Đào tạo bài bản</h3><p>SEONGON Academy đào tạo chuyên môn liên tục, học từ chuyên gia.</p></div>
+        <div class="perk"><div class="ico">📈</div><h3>Lộ trình rõ ràng</h3><p>Khung năng lực &amp; lộ trình thăng tiến minh bạch cho từng vị trí.</p></div>
+        <div class="perk"><div class="ico">🤝</div><h3>Văn hoá trẻ</h3><p>Môi trường cởi mở, team-building, ghi nhận và tôn trọng cá nhân.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- JOBS -->
+<section class="section" id="jobs">
+  <div class="container">
+    <div class="section-head">
+      <span class="tag">Cơ hội nghề nghiệp</span>
+      <h2>Các vị trí đang tuyển dụng</h2>
+      <p>Tìm vị trí phù hợp với bạn và nhấn “Ứng tuyển” để xem chi tiết JD &amp; cách nộp hồ sơ.</p>
+    </div>
+    <div class="filters" id="filters"></div>
+    <div class="jobs-grid" id="jobsGrid"></div>
+  </div>
+</section>
+
+<!-- APPLY INFO -->
+<section class="section" style="background:#fff; padding-top:0;">
+  <div class="container">
+    <div class="apply-info">
+      <div class="ai-item"><span class="ic">🕒</span><div><h4>Hình thức làm việc</h4><p>Thứ 2 – Thứ 6, từ 8h30 đến 17h30.</p></div></div>
+      <div class="ai-item"><span class="ic">📍</span><div><h4>Địa điểm làm việc</h4><p>46 Bích Câu, quận Đống Đa, Hà Nội.</p></div></div>
+      <div class="ai-item"><span class="ic">✉️</span><div><h4>Cách ứng tuyển</h4><p>Gửi CV kèm ảnh chân dung về <a href="mailto:tuyendung@seongon.com">tuyendung@seongon.com</a>, tiêu đề: <b>“Vị trí ứng tuyển – Họ tên”</b>.</p></div></div>
+      <div class="ai-item"><span class="ic">📞</span><div><h4>Liên hệ</h4><p>Ms. Kim Chi – P. Nhân sự: <a href="tel:0364585418">0364 585 418</a>.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="section" id="process">
+  <div class="container">
+    <div class="section-head">
+      <span class="tag">Quy trình</span>
+      <h2>4 bước để gia nhập SEONGON</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h4>Gửi hồ sơ</h4><p>Gửi CV kèm ảnh chân dung qua email.</p></div>
+      <div class="step"><div class="n">2</div><h4>Sàng lọc</h4><p>P. Nhân sự liên hệ trong 3–5 ngày làm việc.</p></div>
+      <div class="step"><div class="n">3</div><h4>Phỏng vấn</h4><p>1–2 vòng với HR &amp; quản lý chuyên môn.</p></div>
+      <div class="step"><div class="n">4</div><h4>Nhận offer</h4><p>Onboarding &amp; chào mừng thành viên mới.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section" style="padding-top:0;">
+  <div class="container">
+    <div class="cta-banner">
+      <h2>Không tìm thấy vị trí phù hợp?</h2>
+      <p>Gửi CV của bạn cho chúng tôi — SEONGON luôn chào đón những nhân tài.</p>
+      <button class="btn" onclick="openModal('open')">Gửi hồ sơ ứng tuyển tự do</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact">
+  <div class="container foot-grid">
+    <div>
+      <a href="#" class="logo" style="margin-bottom:14px;">
+        <span class="mark">S</span>
+        <span><div class="wordmark">SEONGON</div><div class="tagline" style="color:var(--sky)">AI-FIRST · SEARCH GROWTH PARTNER</div></span>
+      </a>
+      <p>Công ty Cổ phần SEONGON — Google Marketing Agency, tiên phong ứng dụng AI vào SEO &amp; Performance Ads.</p>
+    </div>
+    <div>
+      <h4>Liên hệ tuyển dụng</h4>
+      <a href="mailto:tuyendung@seongon.com">✉ tuyendung@seongon.com</a>
+      <a href="tel:0364585418">☎ Ms. Kim Chi — 0364 585 418</a>
+      <p>🕒 Thứ 2 – Thứ 6, 8h30 – 17h30</p>
+    </div>
+    <div>
+      <h4>Địa chỉ &amp; Khám phá</h4>
+      <p>📍 46 Bích Câu, Đống Đa, Hà Nội</p>
+      <a href="#jobs">Vị trí tuyển dụng</a>
+      <a href="#process">Quy trình tuyển dụng</a>
+    </div>
+  </div>
+  <div class="foot-bottom">© 2026 SEONGON · AI-FIRST Search Growth Partner. Trang tuyển dụng.</div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <div class="modal-head">
+      <div>
+        <h3 id="mTitle">Vị trí</h3>
+        <div class="sub" id="mSub">Phòng ban</div>
+      </div>
+      <button class="close" onclick="closeModal()">×</button>
+    </div>
+    <div class="modal-body">
+      <div id="jdContent"></div>
+
+      <div class="jd-note">
+        <b>📌 Thông tin chung &amp; cách ứng tuyển</b><br/>
+        🕒 Làm việc: Thứ 2 – Thứ 6, 8h30 – 17h30<br/>
+        📍 Địa điểm: 46 Bích Câu, quận Đống Đa, Hà Nội<br/>
+        ✉️ Gửi CV <b>kèm ảnh chân dung</b> về <b>tuyendung@seongon.com</b><br/>
+        &nbsp;&nbsp;&nbsp;Tiêu đề email: <b>“Vị trí ứng tuyển – Họ tên”</b><br/>
+        📞 Liên hệ: Ms. Kim Chi – P. Nhân sự: 0364 585 418
+      </div>
+
+      <div class="email-cta">
+        <a id="emailBtn" class="btn" href="#">✉️ Gửi CV qua Email (mở sẵn tiêu đề)</a>
+      </div>
+      <div class="or-line">— hoặc điền nhanh thông tin để chúng tôi liên hệ lại —</div>
+
+      <form id="applyForm">
+        <div class="form-row"><label>Họ và tên <span class="req">*</span></label><input type="text" name="name" required placeholder="Nguyễn Văn A" /></div>
+        <div class="form-row"><label>Email <span class="req">*</span></label><input type="email" name="email" required placeholder="email@example.com" /></div>
+        <div class="form-row"><label>Số điện thoại <span class="req">*</span></label><input type="tel" name="phone" required placeholder="09xx xxx xxx" /></div>
+        <div class="form-row"><label>CV (kèm ảnh chân dung) <span class="req">*</span></label><input type="file" name="cv" accept=".pdf,.doc,.docx" required /><div class="file-hint">Chấp nhận PDF, DOC, DOCX (tối đa 5MB). Nhớ đính kèm ảnh chân dung trong CV.</div></div>
+        <div class="form-row"><label>Thư giới thiệu / Ghi chú</label><textarea name="note" rows="3" placeholder="Vài dòng giới thiệu về bạn..."></textarea></div>
+        <button type="submit" class="btn form-submit">Gửi thông tin ứng tuyển</button>
+      </form>
+
+      <div class="success" id="success">
+        <div class="check">✓</div>
+        <h3>Cảm ơn bạn đã ứng tuyển!</h3>
+        <p>Thông tin của bạn cho vị trí <b id="sPos"></b> đã được ghi nhận. Đừng quên gửi CV kèm ảnh chân dung về <b>tuyendung@seongon.com</b>. P. Nhân sự SEONGON sẽ liên hệ trong 3–5 ngày làm việc.</p>
+        <button class="btn" style="margin-top:18px;" onclick="closeModal()">Đóng</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ====== DỮ LIỆU VỊ TRÍ TUYỂN DỤNG ====== */
+const JOBS = [
+  {
+    id: "seo", title: "Nhân viên SEO", dept: "SEO",
+    img: "images/office-1.jpg",
+    type: "T2–T6 · 8h30–17h30", exp: "1+ năm", loc: "46 Bích Câu, Đống Đa",
+    salary: "10 – 18 triệu",
+    desc: "Triển khai và tối ưu chiến lược SEO tổng thể giúp website khách hàng tăng trưởng thứ hạng và traffic bền vững.",
+    jd: {
+      "Mô tả công việc": [
+        "Nghiên cứu từ khoá, phân tích đối thủ và lập kế hoạch SEO cho dự án.",
+        "Tối ưu Onpage, Technical SEO và xây dựng hệ thống backlink chất lượng.",
+        "Ứng dụng công cụ AI vào quy trình nghiên cứu &amp; tối ưu nội dung.",
+        "Theo dõi, báo cáo và đề xuất tối ưu dựa trên dữ liệu (GA4, Search Console)."
+      ],
+      "Yêu cầu": [
+        "Tối thiểu 1 năm kinh nghiệm SEO.",
+        "Hiểu biết về thuật toán Google, công cụ Ahrefs/SEMrush/Screaming Frog.",
+        "Tư duy phân tích dữ liệu, ham học hỏi, chịu khó."
+      ],
+      "Quyền lợi": [
+        "Lương cứng + thưởng KPI hấp dẫn.",
+        "Đào tạo chuyên sâu tại SEONGON Academy.",
+        "Lộ trình lên Team Leader rõ ràng."
+      ]
+    }
+  },
+  {
+    id: "bd", title: "Nhân viên Business Development", dept: "Business Development",
+    img: "images/job-bd.jpg",
+    type: "T2–T6 · 8h30–17h30", exp: "1+ năm", loc: "46 Bích Câu, Đống Đa",
+    salary: "12 – 25 triệu + hoa hồng",
+    desc: "Phát triển kinh doanh, tìm kiếm và xây dựng quan hệ với khách hàng doanh nghiệp cho các dịch vụ Digital Marketing.",
+    jd: {
+      "Mô tả công việc": [
+        "Tìm kiếm, tiếp cận và phát triển khách hàng doanh nghiệp tiềm năng.",
+        "Tư vấn giải pháp Digital Marketing (SEO, Google Ads...) phù hợp nhu cầu khách hàng.",
+        "Đàm phán, chốt hợp đồng và duy trì mối quan hệ khách hàng.",
+        "Phối hợp với đội triển khai để đảm bảo chất lượng dịch vụ."
+      ],
+      "Yêu cầu": [
+        "Kinh nghiệm sales/B2B, ưu tiên ngành Digital Marketing.",
+        "Kỹ năng giao tiếp, đàm phán và xây dựng quan hệ tốt.",
+        "Chủ động, kiên trì, định hướng kết quả."
+      ],
+      "Quyền lợi": [
+        "Lương cứng + hoa hồng không giới hạn.",
+        "Được đào tạo kiến thức Digital Marketing chuyên sâu.",
+        "Cơ hội thăng tiến lên Sales Manager."
+      ]
+    }
+  },
+  {
+    id: "intern-content", title: "Thực tập sinh Content SEO", dept: "Content",
+    img: "images/job-content.jpg",
+    type: "T2–T6 · 8h30–17h30", exp: "Không yêu cầu", loc: "46 Bích Câu, Đống Đa",
+    salary: "Hỗ trợ 3 – 5 triệu",
+    desc: "Cơ hội học hỏi và thực chiến viết content chuẩn SEO trong môi trường agency chuyên nghiệp, có mentor đồng hành.",
+    jd: {
+      "Mô tả công việc": [
+        "Nghiên cứu từ khoá và xây dựng dàn ý nội dung chuẩn SEO.",
+        "Viết, biên tập bài viết cho website khách hàng (có hỗ trợ công cụ AI).",
+        "Tối ưu nội dung theo hướng dẫn của đội SEO.",
+        "Học hỏi quy trình sản xuất content tại agency."
+      ],
+      "Yêu cầu": [
+        "Sinh viên năm 3, 4 hoặc mới tốt nghiệp, đam mê viết lách.",
+        "Khả năng viết tiếng Việt tốt, đúng chính tả, mạch lạc.",
+        "Ham học hỏi, cẩn thận, có trách nhiệm.",
+        "Có thể đi làm tối thiểu 3–4 buổi/tuần."
+      ],
+      "Quyền lợi": [
+        "Trợ cấp thực tập + thưởng theo năng lực.",
+        "Được đào tạo content marketing &amp; SEO bài bản.",
+        "Cơ hội trở thành nhân viên chính thức."
+      ]
+    }
+  },
+  {
+    id: "account-pm-seo", title: "Account / PM mảng SEO", dept: "Account",
+    img: "images/job-account.jpg",
+    type: "T2–T6 · 8h30–17h30", exp: "2+ năm", loc: "46 Bích Câu, Đống Đa",
+    salary: "15 – 28 triệu",
+    desc: "Quản lý dự án và là cầu nối giữa khách hàng với đội triển khai SEO, đảm bảo dự án đúng tiến độ và đạt mục tiêu.",
+    jd: {
+      "Mô tả công việc": [
+        "Quản lý tiến độ, chất lượng và ngân sách các dự án SEO.",
+        "Là đầu mối giao tiếp, chăm sóc và giữ chân khách hàng.",
+        "Lập kế hoạch, phân bổ nguồn lực và điều phối đội triển khai.",
+        "Báo cáo định kỳ và xử lý vấn đề phát sinh trong dự án."
+      ],
+      "Yêu cầu": [
+        "2+ năm kinh nghiệm Account/PM, ưu tiên mảng SEO/Digital.",
+        "Hiểu biết nền tảng về SEO để trao đổi với khách hàng &amp; team.",
+        "Kỹ năng quản lý dự án, giao tiếp và xử lý tình huống tốt."
+      ],
+      "Quyền lợi": [
+        "Lương cạnh tranh + thưởng dự án.",
+        "Làm việc với khách hàng lớn, dự án đa dạng.",
+        "Lộ trình lên Account Manager / Project Lead."
+      ]
+    }
+  },
+  {
+    id: "account-ads", title: "Account Performance Ads", dept: "Account",
+    img: "images/job-ads.jpg",
+    type: "T2–T6 · 8h30–17h30", exp: "1+ năm", loc: "46 Bích Câu, Đống Đa",
+    salary: "13 – 25 triệu",
+    desc: "Quản lý và tư vấn các chiến dịch quảng cáo hiệu suất (Google Ads, Performance) cho khách hàng, tối ưu ROI.",
+    jd: {
+      "Mô tả công việc": [
+        "Quản lý mối quan hệ và tư vấn chiến lược quảng cáo cho khách hàng.",
+        "Phối hợp đội Ads triển khai, theo dõi và tối ưu hiệu suất chiến dịch.",
+        "Phân tích số liệu, lập báo cáo và đề xuất giải pháp tăng trưởng.",
+        "Đảm bảo mục tiêu KPI (ROAS, CPL, doanh thu) của khách hàng."
+      ],
+      "Yêu cầu": [
+        "1+ năm kinh nghiệm Account/Performance, ưu tiên Google Ads.",
+        "Hiểu các chỉ số performance marketing (CPC, CPA, ROAS...).",
+        "Tư duy số liệu, kỹ năng giao tiếp và quản lý khách hàng tốt."
+      ],
+      "Quyền lợi": [
+        "Lương cứng + thưởng hiệu suất chiến dịch.",
+        "Được cấp chứng chỉ Google &amp; đào tạo chuyên sâu.",
+        "Môi trường năng động, dữ liệu thực chiến."
+      ]
+    }
+  },
+  {
+    id: "ai-engineer", title: "AI Automation Engineer", dept: "Công nghệ",
+    img: "images/office-2.jpg",
+    type: "T2–T6 · 8h30–17h30", exp: "1+ năm", loc: "46 Bích Câu, Đống Đa",
+    salary: "20 – 40 triệu",
+    desc: "Xây dựng các giải pháp tự động hoá và ứng dụng AI giúp tối ưu quy trình marketing và vận hành nội bộ.",
+    jd: {
+      "Mô tả công việc": [
+        "Thiết kế &amp; xây dựng workflow tự động hoá (n8n, Make, Zapier...).",
+        "Tích hợp các API AI (LLM) vào quy trình marketing &amp; vận hành.",
+        "Phát triển công cụ nội bộ tăng năng suất cho các phòng ban.",
+        "Nghiên cứu, thử nghiệm và ứng dụng công nghệ AI mới."
+      ],
+      "Yêu cầu": [
+        "Kinh nghiệm về automation, API, hoặc lập trình (Python/JS).",
+        "Hiểu biết về LLM, prompt engineering và các nền tảng no-code/low-code.",
+        "Tư duy logic, ham học hỏi công nghệ mới, giải quyết vấn đề tốt."
+      ],
+      "Quyền lợi": [
+        "Mức lương hấp dẫn, tương xứng năng lực.",
+        "Làm việc với công nghệ AI tiên phong trong ngành.",
+        "Không gian sáng tạo, chủ động đề xuất giải pháp."
+      ]
+    }
+  }
+];
+
+/* Ảnh dự phòng (nếu chưa có ảnh SEONGON trong thư mục images/) — dùng ảnh xanh trung tính */
+const FALLBACK = {
+  "images/job-bd.jpg": "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=800&q=80",
+  "images/job-content.jpg": "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=800&q=80",
+  "images/job-account.jpg": "https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=800&q=80",
+  "images/job-ads.jpg": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80"
+};
+
+/* ====== RENDER ====== */
+const grid = document.getElementById("jobsGrid");
+const filtersEl = document.getElementById("filters");
+const depts = ["Tất cả", ...new Set(JOBS.map(j => j.dept))];
+let activeFilter = "Tất cả";
+
+function imgTag(src, alt) {
+  const fb = FALLBACK[src] || "";
+  const onerr = fb
+    ? `onerror="this.onerror=null;this.src='${fb}'"`
+    : `onerror="this.style.display='none'"`;
+  return `<img src="${src}" alt="${alt}" loading="lazy" ${onerr} />`;
+}
+
+function renderFilters() {
+  filtersEl.innerHTML = depts.map(d =>
+    `<button class="chip ${d === activeFilter ? "active" : ""}" onclick="setFilter('${d}')">${d}</button>`
+  ).join("");
+}
+function setFilter(d) { activeFilter = d; renderFilters(); renderJobs(); }
+
+function renderJobs() {
+  const list = activeFilter === "Tất cả" ? JOBS : JOBS.filter(j => j.dept === activeFilter);
+  grid.innerHTML = list.map(j => `
+    <div class="job-card">
+      <div class="job-img">
+        ${imgTag(j.img, j.title)}
+        <span class="dept">${j.dept}</span>
+      </div>
+      <div class="job-body">
+        <h3>${j.title}</h3>
+        <div class="job-meta">
+          <span>🕒 ${j.type}</span><span>📊 ${j.exp}</span>
+        </div>
+        <p class="desc">${j.desc}</p>
+        <div class="job-salary">💵 ${j.salary}</div>
+        <div class="job-actions">
+          <button class="btn link-detail" onclick="openModal('${j.id}')">Chi tiết JD</button>
+          <button class="btn" onclick="openModal('${j.id}')">Ứng tuyển</button>
+        </div>
+      </div>
+    </div>
+  `).join("");
+}
+
+/* ====== MODAL ====== */
+const modal = document.getElementById("modal");
+const form = document.getElementById("applyForm");
+const success = document.getElementById("success");
+const emailBtn = document.getElementById("emailBtn");
+let currentJobTitle = "Ứng tuyển tự do";
+
+function openModal(id) {
+  const job = JOBS.find(j => j.id === id);
+  form.style.display = "block";
+  success.style.display = "none";
+  form.reset();
+
+  if (job) {
+    currentJobTitle = job.title;
+    document.getElementById("mTitle").textContent = job.title;
+    document.getElementById("mSub").textContent = job.dept + " · " + job.salary;
+    document.getElementById("jdContent").innerHTML = Object.entries(job.jd).map(([k, items]) => `
+      <div class="jd-block">
+        <h4>📌 ${k}</h4>
+        <ul>${items.map(i => `<li>${i}</li>`).join("")}</ul>
+      </div>
+    `).join("");
+  } else {
+    currentJobTitle = "Ứng tuyển tự do";
+    document.getElementById("mTitle").textContent = "Ứng tuyển tự do";
+    document.getElementById("mSub").textContent = "Gửi CV — SEONGON luôn chào đón nhân tài";
+    document.getElementById("jdContent").innerHTML = `<div class="jd-block"><p style="color:var(--ink-soft);font-size:14px;">Bạn chưa tìm thấy vị trí phù hợp? Hãy gửi CV và chia sẻ mong muốn của bạn — chúng tôi sẽ liên hệ khi có cơ hội phù hợp.</p></div>`;
+  }
+
+  /* Nút email mở sẵn tiêu đề đúng định dạng yêu cầu */
+  const subject = encodeURIComponent("Vị trí ứng tuyển " + currentJobTitle + " – Họ tên");
+  const bodyTxt = encodeURIComponent(
+    "Kính gửi Phòng Nhân sự SEONGON,\n\nTôi xin ứng tuyển vị trí: " + currentJobTitle +
+    "\n\nHọ và tên: \nSố điện thoại: \n(Đính kèm CV kèm ảnh chân dung)\n\nTrân trọng cảm ơn."
+  );
+  emailBtn.setAttribute("href", "mailto:tuyendung@seongon.com?subject=" + subject + "&body=" + bodyTxt);
+
+  modal.classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+function closeModal() {
+  modal.classList.remove("open");
+  document.body.style.overflow = "";
+}
+modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+
+form.addEventListener("submit", e => {
+  e.preventDefault();
+  const data = Object.fromEntries(new FormData(form).entries());
+  data.position = currentJobTitle;
+  data.time = new Date().toLocaleString("vi-VN");
+  if (data.cv && data.cv.name) data.cv = data.cv.name;
+  const saved = JSON.parse(localStorage.getItem("seongon_applications") || "[]");
+  saved.push(data);
+  localStorage.setItem("seongon_applications", JSON.stringify(saved));
+
+  document.getElementById("sPos").textContent = currentJobTitle;
+  form.style.display = "none";
+  success.style.display = "block";
+});
+
+renderFilters();
+renderJobs();
+</script>
+</body>
+</html>
