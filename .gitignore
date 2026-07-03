@@ -1,0 +1,14 @@
+# OS
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# Không commit CV thật của ứng viên (chỉ giữ CV mẫu)
+# sample-cvs/ được commit; nếu thêm CV thật hãy để ở thư mục riêng và bỏ comment dòng dưới
+# private-cvs/
