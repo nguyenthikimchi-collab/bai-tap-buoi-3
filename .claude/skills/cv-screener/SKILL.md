@@ -35,9 +35,9 @@ Khi người dùng có nhiều CV (file text/pdf/docx trong một thư mục) v�
 ## Cách tạo file Excel
 Ưu tiên dùng Python + `openpyxl`:
 ```bash
-pip install openpyxl
+py -m pip install openpyxl    # trên Windows dùng py; máy khác có thể là pip/python -m pip
 ```
-Sau đó viết script tạo file `.xlsx` từ dữ liệu đã chấm. Nếu không cài được, fallback về Markdown.
+Sau đó viết script tạo file `.xlsx` từ dữ liệu đã chấm (đặt script trong `scripts/`, xuất file vào `outputs/`). Nếu không cài được, fallback về Markdown.
 
 ## Lưu ý
 - Chấm điểm minh bạch, giải thích được — không loại ứng viên mà không có lý do.

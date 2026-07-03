@@ -28,7 +28,11 @@ Khi người dùng yêu cầu "viết JD", "tạo mô tả công việc", "đăn
 
 4. **Điền vào template**, giữ nguyên cấu trúc, thay các phần `[...]` bằng nội dung thực tế. Bổ sung phần "Mô tả công việc" và "Yêu cầu" cho phù hợp vị trí.
 
-5. **Xuất kết quả** ra thư mục `outputs/` với tên `jd-<ten-vi-tri>.md`. Nếu người dùng muốn file Word, xuất thêm `.docx`.
+5. **Xuất kết quả** ra thư mục `outputs/` với tên `jd-<ten-vi-tri>.md` (tên file không dấu, dùng gạch nối). Nếu người dùng muốn file Word, tạo thêm `.docx` bằng thư viện `python-docx`:
+   ```bash
+   py -m pip install python-docx    # trên Windows dùng py; máy khác có thể là pip
+   ```
+   Sau đó viết script đọc nội dung Markdown và ghi ra file `.docx` trong `outputs/`.
 
 ## Lưu ý
 - Luôn dùng giọng văn chuyên nghiệp nhưng thân thiện, đúng "chất" agency của SEONGON.

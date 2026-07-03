@@ -9,15 +9,14 @@ Skill này kết nối với **Google Sheets** để lưu và cập nhật pipel
 chuyên viên tuyển dụng quản lý tập trung thay vì dùng file rời rạc.
 
 ## Yêu cầu kết nối (làm 1 lần)
-Skill dùng Google Sheets qua **MCP** (Model Context Protocol). Trước khi chạy, cần kết nối
-một MCP server có khả năng thao tác Google Sheets. Ví dụ với Claude Code:
+Skill dùng Google Sheets qua **MCP** (Model Context Protocol). Server đã được cài sẵn
+(`mcp-google-sheets`, chạy bằng Python) và đăng ký vào Claude Code với tên `google-sheets`.
 
-```bash
-# Ví dụ (tuỳ MCP server bạn chọn — xem tài liệu của server đó):
-claude mcp add google-sheets -- npx -y @some/google-sheets-mcp-server
-```
+👉 **Các bước tạo credential Google để kết nối được trình bày chi tiết trong
+[`SETUP-google-sheets.md`](./SETUP-google-sheets.md)** (cùng thư mục này). Làm theo file đó.
 
-Kiểm tra đã kết nối: chạy `/mcp` trong Claude Code và thấy server Google Sheets ở trạng thái connected.
+Kiểm tra đã kết nối: chạy `/mcp` trong Claude Code và thấy server `google-sheets` ở trạng thái
+**connected** (nếu báo *Failed to connect* nghĩa là chưa đặt file khoá `service_account.json`).
 
 > Nếu chưa cấu hình được MCP, skill fallback: xuất `outputs/candidates.csv` để bạn tự
 > import vào Google Sheets thủ công (File → Import).
