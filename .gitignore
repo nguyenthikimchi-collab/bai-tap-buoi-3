@@ -1,5 +1,5 @@
-# Claude Code local settings
-.claude/
+# Claude Code local settings (chỉ giữ riêng cấu hình máy cá nhân)
+.claude/settings.local.json
 
 # Local packaged archive
 SEONGON-Landing-Tuyendung.zip

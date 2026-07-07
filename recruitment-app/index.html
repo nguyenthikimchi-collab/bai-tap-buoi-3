@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SEONGON – Quản lý ứng viên tuyển dụng</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <div class="brand">
+        <span class="brand__mark" aria-hidden="true">S</span>
+        <div class="brand__text">
+          <strong class="brand__name">SEONGON</strong>
+          <span class="brand__sub">Quản lý ứng viên tuyển dụng</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container layout">
+    <!-- CỘT TRÁI: Form nộp hồ sơ -->
+    <section class="panel form-panel" aria-labelledby="form-title">
+      <h1 class="panel__title" id="form-title">Nộp hồ sơ ứng tuyển</h1>
+      <p class="panel__hint">Điền thông tin ứng viên. Các trường có dấu <span class="req">*</span> là bắt buộc.</p>
+
+      <form id="candidate-form" class="form" novalidate>
+        <div class="field">
+          <label for="fullName">Họ và tên <span class="req">*</span></label>
+          <input type="text" id="fullName" name="fullName" maxlength="120"
+                 autocomplete="name" placeholder="Nguyễn Văn A" required>
+          <small class="field-error" data-error-for="fullName" role="alert"></small>
+        </div>
+
+        <div class="field">
+          <label for="position">Vị trí ứng tuyển <span class="req">*</span></label>
+          <input type="text" id="position" name="position" maxlength="120"
+                 placeholder="SEO Executive" required>
+          <small class="field-error" data-error-for="position" role="alert"></small>
+        </div>
+
+        <div class="field">
+          <label for="email">Email <span class="req">*</span></label>
+          <input type="email" id="email" name="email" maxlength="160"
+                 autocomplete="email" placeholder="ten@email.com" required>
+          <small class="field-error" data-error-for="email" role="alert"></small>
+        </div>
+
+        <div class="field">
+          <label for="cvUrl">Link CV (tuỳ chọn)</label>
+          <input type="url" id="cvUrl" name="cvUrl" maxlength="500"
+                 placeholder="https://...">
+          <small class="field-error" data-error-for="cvUrl" role="alert"></small>
+        </div>
+
+        <div class="field">
+          <label for="note">Ghi chú (tuỳ chọn)</label>
+          <textarea id="note" name="note" rows="3" maxlength="1000"
+                    placeholder="Kinh nghiệm, kỹ năng nổi bật..."></textarea>
+          <small class="field-error" data-error-for="note" role="alert"></small>
+        </div>
+
+        <!-- Honeypot chống bot: người dùng thật KHÔNG thấy & không điền.
+             Ẩn khỏi màn hình + trình đọc màn hình, loại khỏi tab order & autofill. -->
+        <div class="hp-field" aria-hidden="true">
+          <label for="company_website">Đừng điền ô này</label>
+          <input type="text" id="company_website" name="company_website"
+                 tabindex="-1" autocomplete="off">
+        </div>
+
+        <button type="submit" class="btn btn--primary" id="submit-btn">Gửi hồ sơ</button>
+      </form>
+    </section>
+
+    <!-- CỘT PHẢI: Thanh công cụ + thống kê + danh sách -->
+    <section class="panel list-panel" aria-labelledby="list-title">
+      <h2 class="panel__title" id="list-title">Danh sách ứng viên</h2>
+
+      <div class="toolbar">
+        <div class="toolbar__search">
+          <label class="sr-only" for="search">Tìm kiếm ứng viên</label>
+          <input type="search" id="search" placeholder="Tìm theo tên, vị trí, email, ghi chú...">
+        </div>
+        <div class="toolbar__filter">
+          <label class="sr-only" for="filter-status">Lọc theo trạng thái</label>
+          <select id="filter-status">
+            <option value="">Tất cả trạng thái</option>
+            <option value="new">Mới</option>
+            <option value="reviewing">Đang xem xét</option>
+            <option value="accepted">Đã nhận</option>
+            <option value="rejected">Từ chối</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="stats" id="stats" role="status" aria-live="polite">
+        <button type="button" class="stat stat--total" data-filter="" aria-pressed="true">
+          <span class="stat__num" data-stat="total">0</span>
+          <span class="stat__label">Tổng</span>
+        </button>
+        <button type="button" class="stat stat--new" data-filter="new" aria-pressed="false">
+          <span class="stat__num" data-stat="new">0</span>
+          <span class="stat__label">Mới</span>
+        </button>
+        <button type="button" class="stat stat--reviewing" data-filter="reviewing" aria-pressed="false">
+          <span class="stat__num" data-stat="reviewing">0</span>
+          <span class="stat__label">Đang xem xét</span>
+        </button>
+        <button type="button" class="stat stat--accepted" data-filter="accepted" aria-pressed="false">
+          <span class="stat__num" data-stat="accepted">0</span>
+          <span class="stat__label">Đã nhận</span>
+        </button>
+        <button type="button" class="stat stat--rejected" data-filter="rejected" aria-pressed="false">
+          <span class="stat__num" data-stat="rejected">0</span>
+          <span class="stat__label">Từ chối</span>
+        </button>
+      </div>
+
+      <div class="candidate-list" id="candidate-list" aria-live="polite"></div>
+
+      <div class="empty-state" id="empty-state" hidden>
+        <p class="empty-state__title">Chưa có ứng viên</p>
+        <p class="empty-state__text">Hồ sơ nộp qua form bên trái sẽ hiển thị tại đây.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Vùng toast -->
+  <div class="toast-container" id="toast-container" aria-live="assertive" aria-atomic="true"></div>
+
+  <script src="store.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
